@@ -388,6 +388,12 @@ const services = {
   },
 }
 
+// Static export: pre-render every service page at build time.
+export const dynamicParams = false
+export function generateStaticParams() {
+  return Object.keys(services).map((slug) => ({ slug }))
+}
+
 export default function ServicePage({ params }: { params: { slug: string } }) {
   const service = services[params.slug as keyof typeof services]
 
